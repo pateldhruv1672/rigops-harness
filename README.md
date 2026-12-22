@@ -9,6 +9,17 @@ agents behind fixed gates that they must pass before a draft pull request can be
   and regression trends.
 - **Harness**: a Python CLI, `rigops`, that uploads artifacts and runs agents.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/triage-dark.png">
+  <img alt="Triage view listing blocked threads, stale calibrations, failing CI and bench trends" src="docs/images/triage.png">
+</picture>
+
+Opening a thread shows everything linked to it:
+
+![Detail panel for a pull request, with its failed bench run, failing CI, hardware revision, calibration and commit](docs/images/thread.png)
+
+*Both screenshots show the made-up demo data.*
+
 ## Try it
 
 Needs Node 22+.
