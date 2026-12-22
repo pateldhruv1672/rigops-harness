@@ -1,0 +1,23 @@
+# Gate policy for a repository that lets agents open draft pull requests.
+# The harness reads it from the base commit, so an agent cannot loosen it.
+
+[scope]
+allowed = ["src/*", "tests/*", "schemas/*"]
+protected = ["src/safety/*"]
+max_files = 12
+max_lines = 400
+
+[gates]
+lint = ["ruff", "check", "."]
+types = ["mypy", "src"]
+schemas = ["schemas/*.json"]
+timeout_s = 600
+
+# Only the commands whose paths were touched are run.
+[[tests]]
+paths = ["src/control/*", "tests/control/*"]
+run = ["pytest", "-q", "tests/control"]
+
+[[tests]]
+paths = ["src/*", "tests/*", "schemas/*"]
+run = ["pytest", "-q"]

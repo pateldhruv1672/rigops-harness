@@ -1,0 +1,15 @@
+{
+  "id": "BR-2001",
+  "repo": "your-org/arm-firmware",
+  "commit_sha": "4f2c1e0d9b8a7f6e5d4c3b2a190817263544f5e6",
+  "hw_rev": "arm-b2",
+  "rig": "bench-1",
+  "result": "pass",
+  "started_at": "2026-01-15T14:02:11Z",
+  "log_url": "https://example.com/logs/BR-2001",
+  "note": "Step response after current loop change",
+  "metrics": {
+    "step_overshoot": {"value": 4.2, "unit": "%", "better": "lower"},
+    "loop_bandwidth": {"value": 411, "unit": "Hz", "better": "higher"}
+  }
+}

@@ -1,0 +1,30 @@
+name: RigOps artifact upload
+description: Send bench results or calibration snapshots to a RigOps tracker
+inputs:
+  url:
+    description: Tracker URL
+    required: true
+  token:
+    description: Upload token
+    required: true
+  kind:
+    description: bench or calibration
+    default: bench
+  files:
+    description: JSON files, one per line
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        RIGOPS_URL: ${{ inputs.url }}
+        RIGOPS_UPLOAD_TOKEN: ${{ inputs.token }}
+        KIND: ${{ inputs.kind }}
+        FILES: ${{ inputs.files }}
+        PYTHONPATH: ${{ github.action_path }}/harness
+      run: |
+        case "$KIND" in bench | calibration) ;; *) echo "kind must be bench or calibration" >&2; exit 2 ;; esac
+        files=()
+        while IFS= read -r file; do [ -n "$file" ] && files+=("$file"); done <<<"$FILES"
+        python3 -m rigops_harness.cli "upload-$KIND" "${files[@]}"

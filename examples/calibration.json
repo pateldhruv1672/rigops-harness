@@ -1,0 +1,9 @@
+{
+  "id": "cal-ft42-2026-01",
+  "rig": "bench-1",
+  "sensor_serial": "FT-0042",
+  "hw_rev": "arm-b2",
+  "captured_at": "2026-01-15T13:40:00Z",
+  "valid_until": "2026-07-15T13:40:00Z",
+  "document": {"bias": 12.4, "gain": 0.0101, "unit": "N"}
+}
