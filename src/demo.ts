@@ -1,6 +1,6 @@
 // Seeds an in-memory tracker through the same signed endpoints that production
 // uses, then serves the UI. All data here is made up.
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { buildApp } from "./app.js";
 import { openDb } from "./db.js";
 import { sign } from "./github.js";
@@ -13,7 +13,7 @@ const secrets = {
 const DAY = 86_400_000;
 const REPO = "demo-lab/arm-firmware";
 const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
-const sha = (n: number) => n.toString(16).padStart(40, "a");
+const sha = (n: number) => createHash("sha1").update(`demo ${n}`).digest("hex");
 
 const app = buildApp({ db: await openDb(":memory:"), ...secrets });
 
